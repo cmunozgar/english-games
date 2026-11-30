@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School objects · English Learning Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="school-objects.css">
+    <script src="../shared/components.js" defer></script>
+    <script src="school-objects.js" defer></script>
+</head>
+<body>
+    <div class="background-animation" id="background-animation" aria-hidden="true"></div>
+    <main class="main-container">
+        <div class="top-header" id="top-header" data-title="✏️ School objects 🖍️"></div>
+        <div class="game-container">
+            <header class="header">
+                <h1>What’s in your schoolbag?</h1>
+                <p>Look, count and choose your answer.</p>
+            </header>
+
+            <div class="practice-picker">
+                <label for="practice-mode">Practise</label>
+                <select id="practice-mode">
+                    <option value="mixed">Mix it up</option>
+                    <option value="sentence">Choose the sentence</option>
+                    <option value="grammar">There is / There are</option>
+                    <option value="count">How many?</option>
+                    <option value="vocabulary">Name the object</option>
+                </select>
+            </div>
+
+            <div id="score-container"></div>
+
+            <section aria-labelledby="question">
+                <h2 class="question" id="question" tabindex="-1"></h2>
+                <div class="school-layout">
+                    <div class="object-scene" id="object-scene" role="img"></div>
+                    <div class="answer-options" id="answer-options" role="group" aria-labelledby="question"></div>
+                </div>
+                <div class="feedback">
+                    <p class="feedback-message" id="feedback" role="status" aria-live="polite" aria-atomic="true"></p>
+                </div>
+                <button class="next-button" id="next-button" type="button" disabled><span>Next round →</span></button>
+            </section>
+
+            <details class="grammar-help">
+                <summary>Need a little help?</summary>
+                <p><strong>One object:</strong> There is one pencil.</p>
+                <p><strong>Two or more:</strong> There are three crayons.</p>
+            </details>
+        </div>
+    </main>
+</body>
+</html>
