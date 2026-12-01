@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Learn Christmas words, count festive objects and practise There is and There are in a free English game for kids.">
+    <meta name="theme-color" content="#214e3d">
+    <title>Christmas Workshop · English Learning Games</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../shared/styles.css">
+    <link rel="stylesheet" href="christmas.css">
+    <script src="../shared/components.js" defer></script>
+    <script src="christmas-rounds.js" defer></script>
+    <script src="christmas.js" defer></script>
+</head>
+<body class="christmas-page">
+    <div class="snow-dots" aria-hidden="true"></div>
+    <main class="main-container christmas-container">
+        <nav class="christmas-nav" aria-label="Game navigation">
+            <a href="../" class="games-link">All games</a>
+            <span>English Learning Games</span>
+        </nav>
+        <header class="workshop-header">
+            <div class="header-holly" aria-hidden="true">🎄</div>
+            <h1>Christmas Workshop</h1>
+            <p>A little Christmas magic. A little English practice.</p>
+        </header>
+
+        <section class="workshop" aria-label="Christmas quiz">
+            <div class="workshop-toolbar">
+                <div class="practice-picker">
+                    <label for="practice-mode">Let’s practise</label>
+                    <select id="practice-mode">
+                        <option value="mixed">A bit of everything</option>
+                        <option value="vocabulary">Christmas words</option>
+                        <option value="count">Counting</option>
+                        <option value="grammar">There is / There are</option>
+                    </select>
+                </div>
+                <div class="star-score" aria-label="Stars earned">
+                    <span aria-hidden="true">★</span> <strong id="stars">0</strong><span class="score-total">/ 10</span>
+                </div>
+            </div>
+
+            <div class="journey-heading">
+                <p id="round-label">Question 1 of 10</p>
+                <p>Best: <span id="best-score">—</span></p>
+            </div>
+            <ol class="star-trail" id="star-trail" aria-label="Question results"></ol>
+
+            <div id="round-content">
+                <h2 class="christmas-question" id="question" tabindex="-1"></h2>
+                <div class="quiz-layout">
+                    <div class="festive-scene" id="festive-scene" role="img"></div>
+                    <div class="christmas-answers" id="answer-options" role="group" aria-labelledby="question"></div>
+                </div>
+                <div class="answer-feedback" id="feedback" role="status" aria-live="polite" aria-atomic="true"></div>
+                <div class="round-actions">
+                    <button class="listen-button" id="listen-button" type="button" hidden>Hear the answer</button>
+                    <button class="continue-button" id="next-button" type="button" disabled>Next question</button>
+                </div>
+            </div>
+
+            <section class="quiz-result" id="quiz-result" aria-labelledby="result-title" hidden>
+                <div class="result-tree" aria-hidden="true">🎄</div>
+                <h2 id="result-title" tabindex="-1">Wonderful work!</h2>
+                <p id="result-message"></p>
+                <p class="result-note" id="result-note"></p>
+                <button class="continue-button" id="play-again" type="button">Play again</button>
+            </section>
+
+            <details class="christmas-help">
+                <summary>A little help from the elves</summary>
+                <p>Look at the picture and choose an answer. Each correct answer earns a star. Take your time!</p>
+                <p><strong>One:</strong> There is one present.</p>
+                <p><strong>Two or more:</strong> There are three presents.</p>
+                <p><strong>Remember:</strong> one snowman, two snowmen.</p>
+            </details>
+        </section>
+        <noscript><p>Enable JavaScript to play the Christmas Workshop.</p></noscript>
+    </main>
+</body>
+</html>

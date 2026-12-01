@@ -63,7 +63,12 @@ function renderTopHeader(containerId = 'top-header') {
 
     const title = container.dataset.title || 'Game';
     const html = `
-        <a href="/" class="back-link">← Games</a>
+        <a href="/" class="back-link" aria-label="Back to all games">
+            <svg class="back-link-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true" focusable="false">
+                <path d="m12 4-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+            <span>All games</span>
+        </a>
         <h1 class="game-logo">${title}</h1>
     `;
     container.innerHTML = html;

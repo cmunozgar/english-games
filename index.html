@@ -94,6 +94,23 @@
             line-height: 1.4;
         }
 
+        .game-card--christmas {
+            background: #edf7f0;
+            border-color: #aacbb5;
+        }
+
+        .christmas-label {
+            color: #983343;
+            font-size: 0.875rem;
+            font-weight: 600;
+            margin-bottom: var(--space-xs);
+        }
+
+        .game-card:focus-visible {
+            outline: 3px solid var(--color-brand-dark);
+            outline-offset: 4px;
+        }
+
         @media (max-width: 768px) {
             .hero-title {
                 font-size: 1.8em;
@@ -133,6 +150,13 @@
 
             <!-- Games Grid -->
             <div class="games-grid">
+                <a href="christmas/" class="game-card game-card--christmas">
+                    <div class="christmas-label">Christmas special</div>
+                    <div class="game-icon" aria-hidden="true">🎄🎁</div>
+                    <div class="game-title">Christmas Workshop</div>
+                    <div class="game-description">Learn Christmas words, count decorations and practise “There is” and “There are”!</div>
+                </a>
+
                 <a href="school-objects/" class="game-card">
                     <span class="badge-new">New</span>
                     <div class="game-icon">✏️🖍️</div>
