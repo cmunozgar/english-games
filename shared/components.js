@@ -105,17 +105,14 @@ function renderBackgroundAnimation(containerId = 'background-animation') {
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    const christmasIcons = [0, 4, 9, 10, 13, 22, 28, 8];
     let html = '';
-    learningIcons.forEach((icon, index) => {
-        if (index < iconPositions.length) {
-            const pos = iconPositions[index];
-            html += `
-                <div class="social-icon" style="top: ${pos.top}; left: ${pos.left}; animation-delay: ${pos.delay}; animation-duration: ${pos.duration};">
-                    ${icon.svg}
-                </div>
-            `;
-        }
+    iconPositions.forEach((pos, index) => {
+        html += '<img class="festive-motif" src="/bingo/assets/' +
+            christmasIcons[index % christmasIcons.length] +
+            '.png" alt="" style="top:' + pos.top + ';left:' + pos.left + '">';
     });
+    container.setAttribute('aria-hidden', 'true');
     container.innerHTML = html;
 }
 
@@ -132,7 +129,45 @@ function renderFooter() {
     document.querySelector('.main-container').appendChild(footer);
 }
 
+function renderChristmasLights() {
+    const stylesheet = document.createElement('link');
+    stylesheet.rel = 'stylesheet';
+    stylesheet.href = '/shared/festive.css';
+    document.head.appendChild(stylesheet);
+    const lights = document.createElement('div');
+    lights.className = 'festive-lights';
+    lights.setAttribute('aria-hidden', 'true');
+    const wire = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+    wire.setAttribute('viewBox', '0 0 1000 100');
+    wire.setAttribute('preserveAspectRatio', 'none');
+    const cable = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+    cable.setAttribute('d', 'M0 4 Q125 88 250 4 Q375 88 500 4 Q625 88 750 4 Q875 88 1000 4');
+    wire.appendChild(cable);
+    lights.appendChild(wire);
+    const colors = ['#d95d64', '#e9b94e', '#65ad89', '#91bdce'];
+    for (let i = 0; i < 32; i++) {
+        const bulb = document.createElement('span');
+        const position = (i + 0.5) / 32;
+        const arcPosition = (position * 4) % 1;
+        const cableHeight = 4 + 168 * arcPosition * (1 - arcPosition);
+        bulb.style.left = (position * 100) + '%';
+        bulb.style.top = (cableHeight + 8) + 'px';
+        bulb.style.setProperty('--bulb', colors[i % colors.length]);
+        bulb.style.setProperty('--delay', (-i * 0.37) + 's');
+        bulb.style.setProperty('--tilt', ((0.5 - arcPosition) * 32) + 'deg');
+        lights.appendChild(bulb);
+    }
+    document.body.prepend(lights);
+    if (!document.getElementById('background-animation')) {
+        const background = document.createElement('div');
+        background.id = 'background-animation';
+        background.className = 'background-animation';
+        document.body.prepend(background);
+    }
+}
+
 function initializeComponents() {
+    renderChristmasLights();
     renderTopHeader();
     renderScoreComponent();
     renderBackgroundAnimation();

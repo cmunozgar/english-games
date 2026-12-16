@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas Bingo · English Learning Games</title>
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../shared/styles.css">
+<link rel="stylesheet" href="bingo.css">
+<script src="../shared/components.js" defer></script>
+<script src="data.js" defer></script>
+<script src="bingo.js" defer></script>
+</head>
+<body class="bingo-page">
+<main class="main-container">
+<nav class="bingo-nav"><a href="../">All games</a><div class="screen-links"><a id="teacher-link" href="?view=teacher">Teacher view</a><a id="play-link" href="?view=play" target="bingo-play">Open Play screen</a><button type="button" id="fullscreen">Full screen</button></div></nav>
+<header class="bingo-heading"><h1 id="title">Christmas Bingo</h1><p id="intro">Get your printed cards ready. Match all 12 pictures to call bingo!</p></header>
+<section id="celebration" class="bingo-celebration" role="status" aria-live="polite" hidden><div id="confetti" aria-hidden="true"></div><h2>Bingo!</h2><p id="celebration-cards"></p><p>All 12 pictures matched. Well done!</p></section>
+<section class="bingo-stage" aria-label="Bingo">
+<div class="draw-toolbar"><span id="counter"></span><label><input id="show-name" type="checkbox"> <span id="name-label">Show the word</span></label></div>
+<div class="draw-picture" id="picture"></div>
+<h2 id="word" hidden></h2>
+<p id="draw-status" role="status" aria-live="polite"></p>
+<div class="bingo-actions">
+<button id="undo" type="button">Undo</button>
+<button id="draw" type="button" class="primary">Next picture</button>
+<button id="speak" type="button">Listen</button>
+</div>
+</section>
+<section class="winner-panel" aria-live="polite" aria-atomic="true"><div class="winner-symbol" aria-hidden="true">✶</div><div class="winner-content"><h2 id="winner-title">Waiting for bingo</h2><p id="winner-help">Complete all 12 pictures on your printed card.</p><div id="winners" class="winner-cards"></div></div></section>
+<section class="teacher-panel"><h2 id="teacher-label">24 printed cards</h2><p id="teacher-help">Numbers match the printed cards. Each count shows how many pictures have been drawn.</p><div id="boards" class="boards"></div></section>
+<section class="history-panel"><h2 id="history-label">Pictures already drawn</h2><div id="history" class="history"></div><p id="history-empty">The pictures you draw will appear here.</p></section>
+<footer class="bingo-bottom"><a id="download" href="bingo-printable.pdf" download>Download the 24 cards and large pictures</a><button type="button" id="reset">New game</button></footer>
+<dialog id="reset-dialog"><form method="dialog"><h2 id="reset-title">Start a new game?</h2><p id="reset-copy">This will clear all the pictures drawn in this game.</p><div class="bingo-actions"><button value="cancel" id="cancel-reset">Keep playing</button><button value="reset" id="confirm-reset" class="primary">New game</button></div></form></dialog>
+</main>
+</body>
+</html>
