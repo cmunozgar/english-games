@@ -172,16 +172,5 @@
         readSavedGame();
         render();
     });
-    $('fullscreen').addEventListener('click', async () => {
-        try {
-            if (document.fullscreenElement) await document.exitFullscreen();
-            else await document.documentElement.requestFullscreen();
-        } catch {
-            $('draw-status').textContent = 'Use your browser’s full screen option to expand this screen.';
-        }
-    });
-    document.addEventListener('fullscreenchange', () => {
-        $('fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
-    });
     render();
 })();

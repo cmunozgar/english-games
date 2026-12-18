@@ -93,3 +93,7 @@ dialog p { margin:16px 0 24px; }
     100% { clip-path:inset(0); filter:brightness(1); }
 }
 @media(prefers-reduced-motion:reduce) { .revealing-picture { animation:none; } }
+
+.bingo-page .new-game-button { min-height:52px; padding:14px 28px; font-size:1.1rem; border:2px solid #a83242; box-shadow:0 4px 12px #a8324226; }
+.bingo-page .new-game-button:hover { background:#862436; border-color:#862436; }
+.play-screen .bingo-bottom { display:none; }

@@ -13,7 +13,7 @@
 </head>
 <body class="bingo-page">
 <main class="main-container">
-<nav class="bingo-nav"><a href="../">All games</a><div class="screen-links"><a id="teacher-link" href="?view=teacher">Teacher view</a><a id="play-link" href="?view=play" target="bingo-play">Open Play screen</a><button type="button" id="fullscreen">Full screen</button></div></nav>
+<nav class="bingo-nav"><a href="../">All games</a><div class="screen-links"><a id="teacher-link" href="?view=teacher">Teacher view</a><a id="play-link" href="?view=play" target="bingo-play">Open Play screen</a><button type="button" id="reset" class="primary new-game-button">New game</button></div></nav>
 <header class="bingo-heading"><h1 id="title">Christmas Bingo</h1><p id="intro">Get your printed cards ready. Match all 12 pictures to call bingo!</p></header>
 <section class="bingo-stage" aria-label="Bingo">
 <div class="draw-toolbar"><span id="counter"></span><label><input id="show-name" type="checkbox"> <span id="name-label">Show the word</span></label></div>
@@ -29,7 +29,7 @@
 <section class="winner-panel" aria-live="polite" aria-atomic="true"><div class="winner-symbol" aria-hidden="true">✶</div><div class="winner-content"><h2 id="winner-title">Waiting for bingo</h2><p id="winner-help">Complete all 12 pictures on your printed card.</p><div id="winners" class="winner-cards"></div></div></section>
 <section class="teacher-panel"><h2 id="teacher-label">24 printed cards</h2><p id="teacher-help">Numbers match the printed cards. Each count shows how many pictures have been drawn.</p><div id="boards" class="boards"></div></section>
 <section class="history-panel"><h2 id="history-label">Pictures already drawn</h2><div id="history" class="history"></div><p id="history-empty">The pictures you draw will appear here.</p></section>
-<footer class="bingo-bottom"><a id="download" href="bingo-printable.pdf" download>Download the 24 cards and large pictures</a><button type="button" id="reset">New game</button></footer>
+<footer class="bingo-bottom"><a id="download" href="bingo-printable.pdf" download>Download the 24 cards and large pictures</a></footer>
 <dialog id="reset-dialog"><form method="dialog"><h2 id="reset-title">Start a new game?</h2><p id="reset-copy">This will clear all the pictures drawn in this game.</p><div class="bingo-actions"><button value="cancel" id="cancel-reset">Keep playing</button><button value="reset" id="confirm-reset" class="primary">New game</button></div></form></dialog>
 </main>
 </body>
