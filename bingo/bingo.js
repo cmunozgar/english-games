@@ -94,20 +94,16 @@
         $('word').hidden = !showName || current === undefined || revealing;
         $('draw-status').textContent = !canSave ? t.unsaved : history.length === 30 ? t.done : current === undefined ? t.ready : '';
         const completed = winningCards(visibleHistory);
-        const gameOver = winningCards(history).length > 0;
-        $('draw').disabled = revealing || gameOver || history.length === 30;
+        $('draw').disabled = revealing || history.length === items.length;
         if (revealing) $('draw-status').textContent = 'Revealing the next picture…';
-        else if (gameOver) $('draw-status').textContent = 'Bingo! The game is complete.';
-        $('draw').textContent = revealing ? 'Revealing…' : gameOver ? 'Game complete' : 'Next picture';
-        $('undo').disabled = history.length === 0 || revealing || gameOver;
+        $('draw').textContent = revealing ? 'Revealing…' : 'Next picture';
+        $('undo').disabled = history.length === 0 || revealing;
         $('speak').disabled = current === undefined || revealing || !('speechSynthesis' in window);
         const called = new Set(visibleHistory);
-        $('celebration').hidden = !isPlay || completed.length === 0;
-        $('celebration-cards').textContent = completed.map(n => 'Card ' + String(n).padStart(2, '0')).join(' · ');
         $('show-name').disabled = revealing;
         document.querySelector('.winner-panel').classList.toggle('has-winners', completed.length > 0);
-        $('winner-title').textContent = completed.length ? 'Bingo!' : 'Waiting for bingo';
-        $('winner-help').textContent = completed.length ? 'All 12 pictures drawn. Check these printed cards!' : 'Complete all 12 pictures on your printed card.';
+        $('winner-title').textContent = 'Completed cards';
+        $('winner-help').textContent = completed.length ? 'These cards have all 12 pictures. Keep playing for the cards in your classroom.' : 'No completed cards yet.';
         $('winners').replaceChildren(...completed.map(number => {
             const badge = document.createElement('span');
             badge.className = 'winner-card';
@@ -144,7 +140,7 @@
     }
     $('draw').addEventListener('click', () => {
         readSavedGame();
-        if (revealUntil > Date.now() || winningCards(history).length) return;
+        if (revealUntil > Date.now()) return;
         const remaining = items.filter(item => !history.includes(item.id));
         if (!remaining.length) return;
         history.push(remaining[Math.floor(Math.random() * remaining.length)].id);
@@ -152,7 +148,7 @@
         save();
         render();
     });
-    $('undo').addEventListener('click', () => { readSavedGame(); if (revealUntil > Date.now() || winningCards(history).length) return; history.pop(); revealUntil = 0; save(); render(); });
+    $('undo').addEventListener('click', () => { readSavedGame(); if (revealUntil > Date.now()) return; history.pop(); revealUntil = 0; save(); render(); });
     $('show-name').addEventListener('change', event => { readSavedGame(); showName = event.target.checked; save(); render(); });
     $('speak').addEventListener('click', () => {
         const current = history.at(-1);
@@ -187,12 +183,5 @@
     document.addEventListener('fullscreenchange', () => {
         $('fullscreen').textContent = document.fullscreenElement ? 'Exit full screen' : 'Full screen';
     });
-    for (let i = 0; i < 36; i++) {
-        const piece = document.createElement('span');
-        piece.style.setProperty('--x', (i * 37 % 100) + '%');
-        piece.style.setProperty('--delay', (i % 7 * 0.08) + 's');
-        piece.style.setProperty('--color', ['#f2cd72', '#f4cbd0', '#bcdacb', '#ffffff'][i % 4]);
-        $('confetti').append(piece);
-    }
     render();
 })();
