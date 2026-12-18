@@ -1,3 +1,9 @@
+// This Christmas edition is shown through 10 January 2027 in Madrid.
+const seasonDate = new Intl.DateTimeFormat('sv-SE', {
+    timeZone: 'Europe/Madrid', year: 'numeric', month: '2-digit', day: '2-digit',
+}).format(new Date());
+const christmasSeason = seasonDate >= '2026-11-01' && seasonDate < '2027-01-11';
+
 // Shared components for English Learning Games
 
 // Background Animation Icons - featuring icons from all games
@@ -105,6 +111,14 @@ function renderBackgroundAnimation(containerId = 'background-animation') {
     const container = document.getElementById(containerId);
     if (!container) return;
 
+    if (!christmasSeason) {
+        container.innerHTML = learningIcons.slice(0, iconPositions.length).map((icon, index) => {
+            const pos = iconPositions[index];
+            return '<div class="social-icon" style="top:' + pos.top + ';left:' + pos.left + '">' + icon.svg + '</div>';
+        }).join('');
+        container.setAttribute('aria-hidden', 'true');
+        return;
+    }
     const christmasIcons = [0, 4, 9, 10, 13, 22, 28, 8];
     let html = '';
     iconPositions.forEach((pos, index) => {
@@ -167,7 +181,10 @@ function renderChristmasLights() {
 }
 
 function initializeComponents() {
-    renderChristmasLights();
+    document.querySelectorAll('[data-christmas-special]').forEach(card => {
+        card.hidden = !christmasSeason;
+    });
+    if (christmasSeason) renderChristmasLights();
     renderTopHeader();
     renderScoreComponent();
     renderBackgroundAnimation();

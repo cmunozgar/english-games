@@ -1,6 +1,10 @@
 (() => {
     'use strict';
-    const items = BingoData.items;
+    const themes = globalThis.MemoryThemes;
+    const themePicker = document.getElementById('theme');
+    let currentTheme = themes ? themePicker.value : null;
+    let pendingTheme = currentTheme;
+    let items = themes ? themes[currentTheme].items : BingoData.items;
     const board = document.getElementById('board');
     const status = document.getElementById('status');
     const dialog = document.getElementById('restart-dialog');
@@ -44,9 +48,9 @@
             selected = [];
             status.textContent = 'A match! ' + cards[index].en + '.';
             if (matched.size === items.length) {
-                status.textContent = 'You found all 30 pairs!';
+                status.textContent = 'You found all ' + items.length + ' pairs!';
                 document.getElementById('win').hidden = false;
-                document.getElementById('win-message').textContent = '30 pairs in ' + attempts + ' attempts. Ready to play again?';
+                document.getElementById('win-message').textContent = items.length + ' pairs in ' + attempts + ' attempts. Ready to play again?';
             }
         } else {
             status.textContent = cards[first].en + ' and ' + cards[second].en + '. Try to remember them!';
@@ -67,6 +71,13 @@
         selected = [];
         matched = new Set();
         attempts = 0;
+        if (themes) {
+            items = themes[currentTheme].items;
+            themePicker.value = currentTheme;
+            document.getElementById('pair-total').textContent = items.length;
+            document.getElementById('memory-intro').textContent = 'Turn over two cards. Find all ' + items.length + ' matching pairs!';
+            board.style.setProperty('--board-rows', Math.ceil(items.length * 2 / 8));
+        }
         cards = items.flatMap(item => [item, item]);
         for (let i = cards.length - 1; i > 0; i--) {
             const j = Math.floor(Math.random() * (i + 1));
@@ -76,6 +87,7 @@
             const button = document.createElement('button');
             button.type = 'button';
             button.className = 'memory-card';
+            button.dataset.item = item.id;
             button.setAttribute('aria-label', 'Card ' + (index + 1) + ', face down');
             button.setAttribute('aria-pressed', 'false');
             const inner = document.createElement('span');
@@ -83,14 +95,27 @@
             inner.setAttribute('aria-hidden', 'true');
             const back = document.createElement('span');
             back.className = 'card-back';
-            back.textContent = '✶';
+            back.textContent = themes ? '?' : '✶';
             const front = document.createElement('span');
             front.className = 'card-front';
-            const image = document.createElement('img');
-            image.src = '../bingo/assets/' + item.id + '.png';
-            image.alt = '';
-            image.draggable = false;
-            front.append(image);
+            if (item.emoji) {
+                const icon = document.createElement('span');
+                icon.className = 'card-emoji';
+                icon.textContent = item.emoji;
+                front.append(icon);
+            } else if (item.drawing) {
+                const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+                icon.setAttribute('viewBox', '0 0 80 96');
+                // Drawings are static, repo-owned school-object artwork.
+                icon.innerHTML = item.drawing;
+                front.append(icon);
+            } else {
+                const image = document.createElement('img');
+                image.src = '../bingo/assets/' + item.id + '.png';
+                image.alt = '';
+                image.draggable = false;
+                front.append(image);
+            }
             inner.append(back, front);
             button.append(inner);
             button.addEventListener('click', () => choose(index));
@@ -101,9 +126,34 @@
         updateScore();
     }
 
-    document.getElementById('new-game').addEventListener('click', () => dialog.showModal());
+    document.getElementById('new-game').addEventListener('click', () => {
+        pendingTheme = currentTheme;
+        dialog.querySelector('h2').textContent = 'Start a new game?';
+        dialog.querySelector('p').textContent = 'The cards will be shuffled and your progress will be cleared.';
+        dialog.returnValue = 'cancel';
+        dialog.showModal();
+    });
+    if (themes) {
+        themePicker.addEventListener('change', () => {
+            pendingTheme = themePicker.value;
+            if (attempts === 0 && selected.length === 0) {
+                currentTheme = pendingTheme;
+                newGame();
+                return;
+            }
+            dialog.querySelector('h2').textContent = 'Change to ' + themes[pendingTheme].name + '?';
+            dialog.querySelector('p').textContent = 'This starts a new game with the selected theme.';
+            dialog.returnValue = 'cancel';
+            dialog.showModal();
+        });
+    }
     dialog.addEventListener('close', () => {
-        if (dialog.returnValue === 'restart') newGame();
+        if (dialog.returnValue === 'restart') {
+            currentTheme = pendingTheme;
+            newGame();
+        } else if (themes) {
+            themePicker.value = currentTheme;
+        }
     });
     newGame();
 })();

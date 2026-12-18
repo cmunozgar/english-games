@@ -133,6 +133,7 @@
             }
         }
 
+        .game-card[hidden] { display:none; }
     </style>
 </head>
 <body>
@@ -150,7 +151,13 @@
 
             <!-- Games Grid -->
             <div class="games-grid">
-                <a href="bingo/" class="game-card game-card--christmas">
+                <a href="memory-themes/" class="game-card">
+                    <div class="game-icon" aria-hidden="true">🐶🚌</div>
+                    <div class="game-title">Memory</div>
+                    <div class="game-description">Choose animals, transport or school objects and find the matching pairs!</div>
+                </a>
+
+                <a href="bingo/" class="game-card game-card--christmas" data-christmas-special hidden>
                     <div class="christmas-label">Christmas special</div>
                     <div class="game-icon" aria-hidden="true">🎄🔔</div>
                     <div class="game-title">Christmas Bingo</div>
@@ -158,14 +165,14 @@
                 </a>
 
 
-                <a href="memory/" class="game-card game-card--christmas">
+                <a href="memory/" class="game-card game-card--christmas" data-christmas-special hidden>
                     <div class="christmas-label">Christmas special</div>
                     <div class="game-icon" aria-hidden="true">🎁🎁</div>
                     <div class="game-title">Christmas Memory</div>
                     <div class="game-description">Turn over the cards and find all 30 matching pairs!</div>
                 </a>
 
-                <a href="christmas/" class="game-card game-card--christmas">
+                <a href="christmas/" class="game-card game-card--christmas" data-christmas-special hidden>
                     <div class="christmas-label">Christmas special</div>
                     <div class="game-icon" aria-hidden="true">🎄🎁</div>
                     <div class="game-title">Christmas Workshop</div>
@@ -272,6 +279,6 @@
         </div>
     </div>
 
-    <script src="shared/components.js"></script>
+    <script src="shared/components.js?v=season-1"></script>
 </body>
 </html>
