@@ -169,16 +169,6 @@ summary:focus-visible,
 }
 
 @media (max-width: 600px) {
-    .top-header {
-        flex-direction: column;
-        gap: var(--space-sm);
-    }
-
-    .top-header .back-link {
-        position: static;
-        align-self: flex-start;
-    }
-
     .game-logo {
         font-size: 1.5rem;
     }
