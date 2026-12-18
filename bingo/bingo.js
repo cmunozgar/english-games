@@ -21,7 +21,7 @@
             undo: 'Undo', speak: 'Listen', 
             'teacher-label': '24 printed cards',
             'teacher-help': 'Numbers match the printed cards. Each count shows how many pictures have been drawn.',
-            'history-label': 'Pictures already drawn', download: 'Download the 24 cards and large pictures',
+            'history-label': 'Pictures already drawn', download: 'Printable cards and calling pictures',
             reset: 'New game', 'reset-title': 'Start a new game?',
             'reset-copy': 'This will clear all the pictures drawn in this game.',
             'cancel-reset': 'Keep playing', 'confirm-reset': 'New game',
