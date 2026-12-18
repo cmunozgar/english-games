@@ -97,3 +97,6 @@ dialog p { margin:16px 0 24px; }
 .bingo-page .new-game-button { min-height:52px; padding:14px 28px; font-size:1.1rem; border:2px solid #a83242; box-shadow:0 4px 12px #a8324226; }
 .bingo-page .new-game-button:hover { background:#862436; border-color:#862436; }
 .play-screen .bingo-bottom { display:none; }
+
+.winner-card .completion-place { align-self:stretch; margin:-4px 0 10px; padding-bottom:7px; border-bottom:1px solid #d6e2d9; color:#7b5012; font-weight:700; text-align:center; }
+.winner-card .completion-draw { margin-top:8px; color:#496454; font-size:.8rem; }

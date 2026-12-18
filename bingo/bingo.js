@@ -36,8 +36,13 @@
     let revealTimer;
     const revealDuration = 2200;
     function winningCards(pictures) {
-        const called = new Set(pictures);
-        return boards.map((board, index) => board.every(id => called.has(id)) ? index + 1 : null).filter(Boolean);
+        const drawPositions = new Map(pictures.map((id, index) => [id, index + 1]));
+        return boards.map((board, index) => ({
+            number: index + 1,
+            draw: Math.max(...board.map(id => drawPositions.get(id) ?? Infinity)),
+        }))
+            .filter(card => Number.isFinite(card.draw))
+            .sort((first, second) => first.draw - second.draw || first.number - second.number);
     }
     function readSavedGame() {
         try {
@@ -102,16 +107,27 @@
         const called = new Set(visibleHistory);
         $('show-name').disabled = revealing;
         document.querySelector('.winner-panel').classList.toggle('has-winners', completed.length > 0);
-        $('winner-title').textContent = 'Completed cards';
-        $('winner-help').textContent = completed.length ? 'These cards have all 12 pictures. Keep playing for the cards in your classroom.' : 'No completed cards yet.';
-        $('winners').replaceChildren(...completed.map(number => {
+        $('winner-title').textContent = 'Completion order';
+        $('winner-help').textContent = completed.length ? 'Earliest bingo first. Cards completed on the same picture share a place.' : 'No completed cards yet.';
+        $('winners').replaceChildren(...completed.map(card => {
+            const place = completed.findIndex(other => other.draw === card.draw) + 1;
+            const tied = completed.filter(other => other.draw === card.draw).length > 1;
             const badge = document.createElement('span');
             badge.className = 'winner-card';
             const label = document.createElement('span');
+            const position = document.createElement('span');
+            position.className = 'completion-place';
+            position.textContent = '#' + place + (tied ? ' · Tie' : '');
             label.textContent = 'Card';
             const value = document.createElement('strong');
-            value.textContent = String(number).padStart(2, '0');
-            badge.append(label, value);
+            value.textContent = String(card.number).padStart(2, '0');
+            const draw = document.createElement('span');
+            draw.className = 'completion-draw';
+            draw.textContent = 'Picture ' + card.draw;
+            badge.dataset.card = card.number;
+            badge.dataset.place = place;
+            badge.dataset.draw = card.draw;
+            badge.append(position, label, value, draw);
             return badge;
         }));
         $('boards').replaceChildren();
