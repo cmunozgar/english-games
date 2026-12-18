@@ -16,7 +16,7 @@
     }
     const text = {
             title: isPlay ? 'Christmas Bingo' : 'Bingo · Teacher view',
-            intro: isPlay ? 'Match all 12 pictures on your printed card.' : 'Open the Play screen and move it to your classroom display. Both screens sync in this browser.',
+            intro: isPlay ? 'Match every picture on your printed card.' : 'Open the Play screen and move it to your classroom display. Both screens sync in this browser.',
             'language-label': 'Language', 'name-label': 'Show the word', draw: 'Next picture',
             undo: 'Undo', speak: 'Listen', 
             'teacher-label': '24 printed cards',
